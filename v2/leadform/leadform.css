@@ -57,7 +57,7 @@
 .lf-chip input:focus-visible + span { outline: 3px solid var(--lf-ink); outline-offset: 2px; }
 
 /* Přepínač (např. vyzvednutí auta) */
-.lf-check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 1rem; }
+.lf-check { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; font-size: 1rem; }
 .lf-check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--lf-accent); flex: none; }
 
 /* Fotky */
