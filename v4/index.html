@@ -83,18 +83,11 @@
   @media (max-width: 899px) { .cards { grid-template-columns: 1fr; } .card figure { aspect-ratio: 3 / 2; } }
 
   /* Před a po (místo showreelu) */
-  .ba { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; cursor: crosshair; touch-action: pan-y; background: var(--card); }
-  .ba.is-on { touch-action: none; }
+  .ba { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: var(--card); }
   .ba > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
   .ba-tag { position: absolute; top: 24px; padding: 8px 16px; border-radius: 999px; font-weight: 500; backdrop-filter: blur(8px); pointer-events: none; transition: opacity .2s; }
   .ba-tag.pred { left: 24px; background: rgba(0,0,0,.55); }
   .ba-tag.po { right: 24px; background: rgba(255,255,255,.9); color: #000; }
-  .ba-hint { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 10px 18px; border-radius: 999px; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); font-weight: 500; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
-  .ba.is-on .ba-tag, .ba.is-on .ba-hint { opacity: 0; }
-  .loupe { position: absolute; left: 0; top: 0; width: var(--d, 240px); height: var(--d, 240px); margin: calc(var(--d, 240px) / -2) 0 0 calc(var(--d, 240px) / -2); border-radius: 50%; background-repeat: no-repeat; box-shadow: 0 0 0 2px #fff, 0 24px 60px rgba(0,0,0,.6); pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
-  .ba.is-on .loupe { opacity: 1; transform: scale(1); }
-  .hint-touch { display: none; }
-  @media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
   @media (max-width: 639px) { .ba { aspect-ratio: 4 / 5; } }
 
   /* Fakta */
@@ -209,13 +202,11 @@
       <p class="label">Před a po</p>
       <div class="split">
         <h2 id="ba-h">Rozdíl uvidíte zblízka</h2>
-        <p>Polovinu opěrky jsme vyčistili, druhou nechali, jak byla. Prohlédněte si ji lupou.</p>
+        <p>Polovinu opěrky jsme vyčistili, druhou nechali, jak byla. Rozdíl je vidět na první pohled.</p>
       </div>
-      <figure class="ba" tabindex="0" aria-label="Kožená opěrka: vlevo před čištěním, vpravo po něm. Enter zapne lupu, šipky s ní posouvají.">
+      <figure class="ba">
         <img src="../assets/img/c-kuze-seda-1083.webp" alt="Šedá kožená loketní opěrka: levá půlka černá od špíny, pravá vyčištěná" loading="lazy">
         <span class="ba-tag pred">Před</span><span class="ba-tag po">Po</span>
-        <span class="ba-hint"><span class="hint-mouse">Najeďte myší pro lupu</span><span class="hint-touch">Klepněte pro lupu</span></span>
-        <span class="loupe" aria-hidden="true"></span>
       </figure>
       <div class="facts">
         <div><b>6</b><span>služeb pro auta i lodě</span></div>
@@ -323,36 +314,5 @@
 </footer>
 
 <script src="leadform/leadform.js" defer></script>
-<script>
-  // Lupa na fotce před a po
-  document.querySelectorAll('.ba').forEach(fig => {
-    const img = fig.querySelector('img'), lens = fig.querySelector('.loupe'), Z = 2.4;
-    let pos = { x: .5, y: .5 };
-    const draw = () => {
-      const W = fig.clientWidth, H = fig.clientHeight, d = Math.round(Math.min(300, Math.max(150, W * .26)));
-      const iw = img.naturalWidth || 1, ih = img.naturalHeight || 1, s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
-      const ox = (W - dw) / 2, oy = (H - dh) * .58, x = pos.x * W, y = pos.y * H;
-      lens.style.setProperty('--d', d + 'px');
-      lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
-      lens.style.backgroundSize = `${dw * Z}px ${dh * Z}px`;
-      lens.style.backgroundPosition = `${d / 2 - (x - ox) * Z}px ${d / 2 - (y - oy) * Z}px`;
-      lens.style.translate = `${x}px ${y}px`;
-    };
-    const at = e => { const r = fig.getBoundingClientRect(); pos = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; draw(); };
-    const on = v => fig.classList.toggle('is-on', v);
-    fig.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { at(e); on(true); } });
-    fig.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || fig.classList.contains('is-on')) at(e); });
-    fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') on(false); });
-    fig.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { at(e); on(true); } });
-    document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !fig.contains(e.target)) on(false); });
-    fig.addEventListener('keydown', e => {
-      const k = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key];
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(!fig.classList.contains('is-on')); draw(); }
-      else if (e.key === 'Escape') on(false);
-      else if (k && fig.classList.contains('is-on')) { e.preventDefault(); pos = { x: Math.min(1, Math.max(0, pos.x + k[0])), y: Math.min(1, Math.max(0, pos.y + k[1])) }; draw(); }
-    });
-    fig.addEventListener('blur', () => on(false));
-  });
-</script>
 </body>
 </html>
