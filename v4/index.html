@@ -132,6 +132,26 @@
   .lf-done h3 { font: 500 2rem/1.1 var(--display); }
   @media (max-width: 899px) { .contact { grid-template-columns: 1fr; gap: 48px; } }
 
+  /* Galerie */
+  .gal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .gal-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .gal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .gal a { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--card); cursor: zoom-in; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+  .gal a:hover img { transform: scale(1.04); }
+  @media (max-width: 799px) { .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scrollbar-width: none; } .gal li { flex: 0 0 42%; scroll-snap-align: start; } }
+  .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0,0,0,.94); color: #fff; }
+  .lb::backdrop { background: transparent; }
+  .lb[open] { display: grid; place-items: center; }
+  .lb img { max-width: min(92vw, 1400px); max-height: 82dvh; object-fit: contain; border-radius: 8px; }
+  .lb button { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.4); color: #fff; font-size: 22px; cursor: pointer; transition: background .2s; }
+  .lb button:hover { background: rgba(255,255,255,.15); }
+  .lb .lb-close { top: 20px; right: 20px; }
+  .lb .lb-prev { left: 20px; top: 50%; translate: 0 -50%; }
+  .lb .lb-next { right: 20px; top: 50%; translate: 0 -50%; }
+  .lb-count { position: absolute; bottom: 24px; left: 50%; translate: -50% 0; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 639px) { .lb .lb-prev, .lb .lb-next { top: auto; bottom: 12px; translate: none; } }
+
   footer { border-top: 1px solid var(--line); padding: 32px 0 40px; color: var(--muted); font-size: .9rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   footer a { text-decoration: none; padding: 8px 0; }
@@ -151,6 +171,7 @@
         <li><a href="#sluzby">Služby</a></li>
         <li><a href="#pred-a-po">Před a po</a></li>
         <li><a href="#hala">O nás</a></li>
+        <li><a href="#galerie">Galerie</a></li>
         <li><a href="#otazky">Otázky</a></li>
       </ul>
     </nav>
@@ -228,6 +249,22 @@
           <li><h3>Vyzvednutí a vrácení</h3><p>Nemáte čas přijet? Auto si u vás vyzvedneme a čisté ho přivezeme zpátky.</p></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="galerie" aria-labelledby="galerie-h" style="padding-top: 0">
+    <div class="wrap">
+      <div class="gal-head">
+        <h2 id="galerie-h">Galerie</h2>
+        <a class="link-cta" href="https://www.instagram.com/mr.sauber.cz/" rel="noopener">Další práce na Instagramu <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <ul class="gal">
+        <li><a href="../assets/img/c-urus-svetlo-1600.webp" data-lb aria-label="Zvětšit fotku: Lamborghini Urus v pruhu slunce v hale po detailingu"><img src="../assets/img/c-urus-svetlo-500.webp" alt="Lamborghini Urus v pruhu slunce v hale po detailingu" loading="lazy" width="500" height="500"></a></li>
+        <li><a href="../assets/img/c-urus-hala-1200.webp" data-lb aria-label="Zvětšit fotku: Lamborghini Urus před halou Mr. Sauber"><img src="../assets/img/c-urus-hala-500.webp" alt="Lamborghini Urus před halou Mr. Sauber" loading="lazy" width="500" height="500"></a></li>
+        <li><a href="../assets/img/c-kuze-bezova-904.webp" data-lb aria-label="Zvětšit fotku: Béžové kožené sedadlo napůl vyčištěné"><img src="../assets/img/c-kuze-bezova-500.webp" alt="Béžové kožené sedadlo napůl vyčištěné" loading="lazy" width="500" height="500"></a></li>
+        <li><a href="../assets/img/c-letadlo-704.webp" data-lb aria-label="Zvětšit fotku: Lamborghini Urus před halou, nad ním přistává letadlo"><img src="../assets/img/c-letadlo-500.webp" alt="Lamborghini Urus před halou, nad ním přistává letadlo" loading="lazy" width="500" height="500"></a></li>
+        <li><a href="../assets/img/c-kuze-seda-1083.webp" data-lb aria-label="Zvětšit fotku: Šedá kožená opěrka napůl vyčištěná"><img src="../assets/img/c-kuze-seda-500.webp" alt="Šedá kožená opěrka napůl vyčištěná" loading="lazy" width="500" height="500"></a></li>
+      </ul>
     </div>
   </section>
 
@@ -313,6 +350,31 @@
   </div>
 </footer>
 
+<dialog class="lb" aria-label="Galerie">
+  <img alt="">
+  <button class="lb-close" type="button" aria-label="Zavřít">✕</button>
+  <button class="lb-prev" type="button" aria-label="Předchozí fotka">‹</button>
+  <button class="lb-next" type="button" aria-label="Další fotka">›</button>
+  <p class="lb-count" aria-live="polite"></p>
+</dialog>
+
 <script src="leadform/leadform.js" defer></script>
+<script>
+  // Galerie: rozkliknutí přes celou obrazovku, šipky, swipe, Esc
+  const links = [...document.querySelectorAll('[data-lb]')];
+  const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-count');
+  let i = 0, x0 = null;
+  const go = n => { i = (n + links.length) % links.length; lbImg.src = links[i].href; lbImg.alt = links[i].querySelector('img').alt; lbCount.textContent = `${i + 1} / ${links.length}`; };
+  links.forEach((a, n) => a.addEventListener('click', e => { e.preventDefault(); go(n); lb.showModal(); }));
+  lb.querySelector('.lb-close').onclick = () => lb.close();
+  lb.querySelector('.lb-prev').onclick = () => go(i - 1);
+  lb.querySelector('.lb-next').onclick = () => go(i + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  lb.addEventListener('close', () => links[i].focus());
+</script>
+
 </body>
 </html>
