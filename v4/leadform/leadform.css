@@ -1,0 +1,109 @@
+/* Leadform: poptávkový formulář pro weby řemeslníků a služeb.
+   Vzhled se ladí proměnnými na .lf (nebo :root). Nic jiného neměň. */
+.lf {
+  --lf-ink: #111;
+  --lf-muted: #5b5d60;
+  --lf-bg: #fff;
+  --lf-line: #c9cacc;
+  --lf-accent: #111;
+  --lf-accent-ink: #fff;
+  --lf-error: #b3261e;
+  --lf-radius: 6px;
+  --lf-font: inherit;
+  --lf-gap: 24px;
+  font-family: var(--lf-font);
+  color: var(--lf-ink);
+  display: grid;
+  gap: var(--lf-gap);
+}
+.lf[hidden] { display: none; }
+.lf * { box-sizing: border-box; }
+.lf-field { display: grid; align-content: start; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.lf-field > legend, .lf-label { font-weight: 600; font-size: 1rem; padding: 0; margin-bottom: 8px; }
+.lf-field > legend { float: left; width: 100%; }
+.lf-field > legend + * { clear: both; }
+.lf-hint { color: var(--lf-muted); font-size: .875rem; font-weight: 400; }
+.lf-row { display: grid; gap: var(--lf-gap); grid-template-columns: 1fr 1fr; }
+@media (max-width: 639px) { .lf-row { grid-template-columns: 1fr; } }
+
+.lf input[type=text], .lf input[type=tel], .lf input[type=email], .lf select, .lf textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px;
+  font: inherit; font-size: 1rem; color: var(--lf-ink);
+  background: var(--lf-bg); border: 1.5px solid var(--lf-line); border-radius: var(--lf-radius);
+  transition: border-color .15s;
+}
+.lf textarea { min-height: 120px; resize: vertical; }
+.lf input:hover, .lf select:hover, .lf textarea:hover { border-color: var(--lf-muted); }
+.lf input:focus-visible, .lf select:focus-visible, .lf textarea:focus-visible {
+  outline: 3px solid var(--lf-accent); outline-offset: 1px; border-color: var(--lf-ink);
+}
+
+/* Volby kliknutím (služby, auto/loď, termín) */
+.lf-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.lf-chip { position: relative; cursor: pointer; }
+.lf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lf-chip span {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px;
+  border: 1.5px solid var(--lf-line); border-radius: var(--lf-radius); background: var(--lf-bg);
+  font-size: 1rem; line-height: 1.2; user-select: none; transition: background .15s, border-color .15s, color .15s;
+}
+.lf-chip span::before {
+  content: ""; width: 14px; height: 14px; flex: none; border: 1.5px solid currentColor; border-radius: 3px;
+}
+.lf-chip input[type=radio] + span::before { border-radius: 50%; }
+.lf-chip:hover span { border-color: var(--lf-ink); }
+.lf-chip input:checked + span { background: var(--lf-accent); border-color: var(--lf-accent); color: var(--lf-accent-ink); }
+.lf-chip input:checked + span::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--lf-accent); }
+.lf-chip input:focus-visible + span { outline: 3px solid var(--lf-ink); outline-offset: 2px; }
+
+/* Přepínač (např. vyzvednutí auta) */
+.lf-check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 1rem; }
+.lf-check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--lf-accent); flex: none; }
+
+/* Fotky */
+.lf-drop {
+  display: grid; place-items: center; gap: 6px; min-height: 120px; padding: 20px; text-align: center;
+  border: 1.5px dashed var(--lf-line); border-radius: var(--lf-radius); background: var(--lf-bg); cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.lf-drop:hover, .lf-drop.is-over { border-color: var(--lf-ink); }
+.lf-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lf-drop:focus-within { outline: 3px solid var(--lf-accent); outline-offset: 1px; }
+.lf-drop strong { font-weight: 600; }
+.lf-thumbs { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.lf-thumbs:empty { display: none; }
+.lf-thumbs li { position: relative; width: 84px; height: 84px; border-radius: var(--lf-radius); overflow: hidden; background: var(--lf-line); }
+.lf-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lf-thumbs button {
+  position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.75); color: #fff; font-size: 16px; line-height: 1; cursor: pointer;
+}
+
+/* Chyby a stav */
+.lf-error { display: none; color: var(--lf-error); font-size: .9rem; font-weight: 500; }
+.lf-field.is-invalid .lf-error { display: block; }
+.lf-field.is-invalid input, .lf-field.is-invalid textarea, .lf-field.is-invalid .lf-chip span { border-color: var(--lf-error); }
+.lf-status { margin: 0; color: var(--lf-error); font-weight: 500; }
+.lf-status:empty { display: none; }
+.lf-trap { position: absolute; left: -9999px; }
+
+.lf-submit {
+  justify-self: start; min-height: 56px; padding: 14px 28px; border: 0; border-radius: var(--lf-radius);
+  background: var(--lf-accent); color: var(--lf-accent-ink); font: inherit; font-size: 1.125rem; font-weight: 600; cursor: pointer;
+  transition: transform .12s, filter .15s;
+}
+.lf-submit:hover { filter: brightness(1.08); }
+.lf-submit:active { transform: translateY(1px); }
+.lf-submit:focus-visible { outline: 3px solid var(--lf-ink); outline-offset: 3px; }
+.lf-submit[disabled] { opacity: .6; cursor: progress; }
+@media (max-width: 639px) { .lf-submit { justify-self: stretch; } }
+
+.lf-done { display: grid; gap: 12px; }
+.lf-done[hidden] { display: none; }
+.lf-done h3 { margin: 0; }
+.lf-done dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 8px 0 0; }
+.lf-done dt { color: var(--lf-muted); }
+.lf-done dd { margin: 0; }
+.lf-demo { color: var(--lf-muted); font-size: .875rem; }
+
+@media (prefers-reduced-motion: reduce) { .lf * { transition: none !important; } }

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prémiový detailing u Letiště Praha | Mr. Sauber</title>
+<meta name="description" content="Ruční mytí, čištění a oprava kůže, leštění a ochrana laku. Auta i lodě, krytá hala u Letiště Praha. Auto vyzvedneme u vás.">
+<link rel="canonical" href="https://kadlecino.github.io/mr-sauber-web/v4/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mr. Sauber: prémiový detailing u Letiště Praha">
+<meta property="og:description" content="Ruční mytí, kůže a lak. Auta i lodě. Auto vyzvedneme u vás.">
+<meta property="og:image" content="https://kadlecino.github.io/mr-sauber-web/v2/share.jpg">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leadform/leadform.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoWash","name":"Mr. Sauber Premium Care","telephone":"+420732444171","areaServed":"Praha","address":{"@type":"PostalAddress","addressLocality":"Praha","addressCountry":"CZ"},"sameAs":["https://www.instagram.com/mr.sauber.cz/"],"url":"https://kadlecino.github.io/mr-sauber-web/v4/"}
+</script>
+<!-- v4: normální web podle vzoru „Detailed“ (Framer šablona pro luxusní detailing, volná licence): černá, Clash Display, střed, fotky aut na černé. -->
+<style>
+  :root { --bg: #000; --card: #0d0d0e; --line: #262628; --text: #fff; --muted: #9a9a9f; --wrap: 1120px; --pad: clamp(20px, 4vw, 40px);
+          --display: "Clash Display", "Arial", sans-serif; --body: "General Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .wrap { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: #fff; color: #000; padding: 10px 16px; border-radius: 999px; }
+  .skip:focus { top: 12px; }
+
+  /* Navigace */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 20; background: rgba(0,0,0,.7); backdrop-filter: blur(12px); }
+  .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+  .logo { font: 600 1.25rem/1 var(--display); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo svg { width: 14px; height: 14px; }
+  .nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; color: #d6d6d9; font-size: .95rem; padding: 10px 0; transition: color .2s; }
+  .nav ul a:hover { color: #fff; }
+  .pill { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid #fff; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .95rem; transition: background .2s, color .2s; }
+  .pill:hover { background: #fff; color: #000; }
+  @media (max-width: 799px) { .nav ul { display: none; } .nav .wrap { grid-template-columns: 1fr auto; } }
+
+  /* Hero */
+  .hero { padding: 168px 0 0; text-align: center; overflow: hidden; }
+  .hero h1 { margin: 0 auto 24px; font: 500 clamp(2.9rem, 8vw, 6.6rem)/1 var(--display); letter-spacing: -.02em; max-width: 12ch; }
+  .hero p { margin: 0 auto 32px; max-width: 34rem; color: #c9c9cd; font-size: 1.15rem; }
+  .link-cta { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 1.1rem; text-decoration: none; padding: 10px 0; background: linear-gradient(#fff, #fff) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+  .link-cta:hover { background-size: 100% 1px; }
+  .link-cta svg { width: 18px; height: 18px; transition: transform .2s; }
+  .link-cta:hover svg { transform: translate(3px, -3px); }
+  .hero-car { margin: clamp(40px, 6vw, 72px) auto 0; width: min(100%, 1400px); aspect-ratio: 16 / 9; position: relative; }
+  .hero-car img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: blur-in 1s cubic-bezier(.2,.7,.2,1) both; }
+    .hero p, .hero .link-cta { animation: blur-in 1s .25s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-car img { animation: rise 1.4s .3s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes blur-in { from { opacity: 0; filter: blur(14px); transform: translateY(12px); } }
+    @keyframes rise { from { opacity: 0; transform: scale(1.06); } }
+  }
+
+  /* Sekce */
+  section { padding: clamp(80px, 11vw, 140px) 0; }
+  .label { margin: 0 0 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); color: #d6d6d9; font-size: .95rem; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: start; margin-bottom: clamp(40px, 6vw, 64px); }
+  h2 { margin: 0; font: 500 clamp(2.2rem, 4.4vw, 3.6rem)/1.04 var(--display); letter-spacing: -.015em; }
+  .split p { margin: 6px 0 0; color: var(--muted); font-size: 1.15rem; }
+  @media (max-width: 799px) { .split { grid-template-columns: 1fr; } }
+
+  /* Služby */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { display: block; text-decoration: none; }
+  .card figure { margin: 0 0 22px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--card); }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .card:hover img { transform: scale(1.03); }
+  .card h3 { margin: 0 0 8px; font: 500 1.6rem/1.15 var(--display); }
+  .card p { margin: 0; color: var(--muted); }
+  @media (max-width: 899px) { .cards { grid-template-columns: 1fr; } .card figure { aspect-ratio: 3 / 2; } }
+
+  /* Před a po (místo showreelu) */
+  .ba { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; cursor: crosshair; touch-action: pan-y; background: var(--card); }
+  .ba.is-on { touch-action: none; }
+  .ba > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+  .ba-tag { position: absolute; top: 24px; padding: 8px 16px; border-radius: 999px; font-weight: 500; backdrop-filter: blur(8px); pointer-events: none; transition: opacity .2s; }
+  .ba-tag.pred { left: 24px; background: rgba(0,0,0,.55); }
+  .ba-tag.po { right: 24px; background: rgba(255,255,255,.9); color: #000; }
+  .ba-hint { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 10px 18px; border-radius: 999px; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); font-weight: 500; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
+  .ba.is-on .ba-tag, .ba.is-on .ba-hint { opacity: 0; }
+  .loupe { position: absolute; left: 0; top: 0; width: var(--d, 240px); height: var(--d, 240px); margin: calc(var(--d, 240px) / -2) 0 0 calc(var(--d, 240px) / -2); border-radius: 50%; background-repeat: no-repeat; box-shadow: 0 0 0 2px #fff, 0 24px 60px rgba(0,0,0,.6); pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+  .ba.is-on .loupe { opacity: 1; transform: scale(1); }
+  .hint-touch { display: none; }
+  @media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
+  @media (max-width: 639px) { .ba { aspect-ratio: 4 / 5; } }
+
+  /* Fakta */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: clamp(56px, 8vw, 96px); text-align: center; }
+  .facts b { display: block; font: 500 clamp(2rem, 4vw, 3.2rem)/1 var(--display); letter-spacing: -.01em; margin-bottom: 10px; }
+  .facts span { color: var(--muted); }
+  @media (max-width: 799px) { .facts { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
+
+  /* Proč my */
+  .why { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: center; }
+  .why figure { margin: 0; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+  .why figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .why h2 { margin-bottom: 40px; }
+  .points { list-style: none; margin: 0; padding: 0; }
+  .points li { padding: 24px 0; border-top: 1px solid var(--line); }
+  .points h3 { margin: 0 0 6px; font: 500 1.4rem/1.2 var(--display); }
+  .points p { margin: 0; color: var(--muted); }
+  @media (max-width: 899px) { .why { grid-template-columns: 1fr; gap: 40px; } .why figure { aspect-ratio: 4 / 3; } }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin-inline: auto; }
+  .faq h2 { text-align: center; margin-bottom: 48px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; cursor: pointer; list-style: none; font: 500 1.3rem/1.3 var(--display); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; flex: none; width: 14px; height: 14px; border-right: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(45deg) translateY(-4px); transition: transform .25s; }
+  details[open] summary::after { transform: rotate(-135deg) translateY(-4px); }
+  details p { margin: 0 0 26px; max-width: 40rem; color: var(--muted); }
+
+  /* Kontakt */
+  .contact { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; }
+  .contact h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin-bottom: 24px; }
+  .contact > div > p { color: var(--muted); font-size: 1.15rem; margin: 0 0 40px; max-width: 26rem; }
+  .ways { display: grid; gap: 22px; }
+  .ways small { display: block; color: var(--muted); font-size: .9rem; margin-bottom: 2px; }
+  .ways a { font: 500 1.5rem/1.2 var(--display); text-decoration: none; }
+  .ways a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .form-box { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+  .lf { --lf-ink: #fff; --lf-muted: var(--muted); --lf-bg: #000; --lf-line: #333336; --lf-accent: #fff; --lf-accent-ink: #000; --lf-error: #ff8a80; --lf-radius: 12px; --lf-gap: 20px; }
+  .lf-submit { border-radius: 999px; width: 100%; justify-self: stretch; }
+  .lf-done h3 { font: 500 2rem/1.1 var(--display); }
+  @media (max-width: 899px) { .contact { grid-template-columns: 1fr; gap: 48px; } }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 40px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; padding: 8px 0; }
+  footer a:hover { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#c9a227"/></svg>Mr. Sauber</a>
+    <nav aria-label="Hlavní">
+      <ul>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#pred-a-po">Před a po</a></li>
+        <li><a href="#hala">O nás</a></li>
+        <li><a href="#otazky">Otázky</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="#kontakt">Poptat detailing</a>
+  </div>
+</header>
+
+<main id="obsah">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h">Prémiový detailing u letiště</h1>
+      <p>Ruční mytí, čištění kůže a leštění laku v kryté hale u Letiště Praha. Pro auta i lodě.</p>
+      <a class="link-cta" href="#kontakt">Poptat detailing <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+    <div class="hero-car">
+      <img src="../assets/img/c-urus-svetlo-1600.webp" srcset="../assets/img/c-urus-svetlo-960.webp 960w, ../assets/img/c-urus-svetlo-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Limetkové Lamborghini Urus v pruhu slunce v tmavé hale po detailingu" fetchpriority="high">
+    </div>
+  </section>
+
+  <section id="sluzby" aria-labelledby="sluzby-h">
+    <div class="wrap">
+      <p class="label">Služby</p>
+      <div class="split">
+        <h2 id="sluzby-h">Péče o každý detail</h2>
+        <p>Objednejte jednu službu, nebo celé auto najednou. Cenu pošleme podle modelu a stavu auta.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="#kontakt">
+          <figure><img src="../assets/img/c-urus-hala-960.webp" srcset="../assets/img/c-urus-hala-500.webp 500w, ../assets/img/c-urus-hala-960.webp 960w" sizes="(max-width: 899px) 100vw, 33vw" alt="Lamborghini Urus s vyleštěným lakem před halou" loading="lazy"></figure>
+          <h3>Mytí a lak</h3>
+          <p>Ruční mytí bez kartáčů, leštění jemných škrábanců a ochranná vrstva na lak.</p>
+        </a>
+        <a class="card" href="#kontakt">
+          <figure><img src="../assets/img/c-kuze-bezova-904.webp" srcset="../assets/img/c-kuze-bezova-500.webp 500w, ../assets/img/c-kuze-bezova-904.webp 904w" sizes="(max-width: 899px) 100vw, 33vw" alt="Béžové kožené sedadlo napůl vyčištěné" loading="lazy"></figure>
+          <h3>Interiér a kůže</h3>
+          <p>Tepování sedaček a koberců, čištění a oprava kůže, plasty a skla.</p>
+        </a>
+        <a class="card" href="#kontakt">
+          <figure><img src="../assets/img/c-letadlo-704.webp" srcset="../assets/img/c-letadlo-500.webp 500w, ../assets/img/c-letadlo-704.webp 704w" sizes="(max-width: 899px) 100vw, 33vw" alt="Lamborghini Urus před halou, nad ním přistává letadlo" loading="lazy" style="object-position: 50% 40%"></figure>
+          <h3>Lodě a vyzvednutí</h3>
+          <p>Postaráme se i o loď. Auto si u vás vyzvedneme a po čištění ho vrátíme.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pred-a-po" aria-labelledby="ba-h" style="padding-top: 0">
+    <div class="wrap">
+      <p class="label">Před a po</p>
+      <div class="split">
+        <h2 id="ba-h">Rozdíl uvidíte zblízka</h2>
+        <p>Polovinu opěrky jsme vyčistili, druhou nechali, jak byla. Prohlédněte si ji lupou.</p>
+      </div>
+      <figure class="ba" tabindex="0" aria-label="Kožená opěrka: vlevo před čištěním, vpravo po něm. Enter zapne lupu, šipky s ní posouvají.">
+        <img src="../assets/img/c-kuze-seda-1083.webp" alt="Šedá kožená loketní opěrka: levá půlka černá od špíny, pravá vyčištěná" loading="lazy">
+        <span class="ba-tag pred">Před</span><span class="ba-tag po">Po</span>
+        <span class="ba-hint"><span class="hint-mouse">Najeďte myší pro lupu</span><span class="hint-touch">Klepněte pro lupu</span></span>
+        <span class="loupe" aria-hidden="true"></span>
+      </figure>
+      <div class="facts">
+        <div><b>6</b><span>služeb pro auta i lodě</span></div>
+        <div><b>Krytá</b><span>hala u Letiště Praha</span></div>
+        <div><b>Ručně</b><span>bez kartáčů a myček</span></div>
+        <div><b>Odvoz</b><span>auto vyzvedneme u vás</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hala" aria-labelledby="hala-h">
+    <div class="wrap why">
+      <figure><img src="../assets/img/c-urus-hala-1200.webp" srcset="../assets/img/c-urus-hala-960.webp 960w, ../assets/img/c-urus-hala-1200.webp 1200w" sizes="(max-width: 899px) 100vw, 45vw" alt="Lamborghini Urus před halou Mr. Sauber" loading="lazy"></figure>
+      <div>
+        <h2 id="hala-h">O vaše auto se dobře postaráme</h2>
+        <ul class="points">
+          <li><h3>Ruční práce</h3><p>Každé auto myjeme a leštíme ručně. Stejně pečlivě Lamborghini i rodinné Volvo.</p></li>
+          <li><h3>Krytá hala</h3><p>Auto čistíme pod střechou, ne venku v prachu. Hala stojí u Letiště Praha.</p></li>
+          <li><h3>Vyzvednutí a vrácení</h3><p>Nemáte čas přijet? Auto si u vás vyzvedneme a čisté ho přivezeme zpátky.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="otazky" aria-labelledby="faq-h" style="padding-top: 0">
+    <div class="wrap faq">
+      <h2 id="faq-h">Časté otázky</h2>
+      <details><summary>Kolik detailing stojí?</summary><p>Záleží na velikosti a stavu auta. Pošlete model a pár fotek a cenu vám napíšeme předem.</p></details>
+      <details><summary>Jak dlouho to trvá?</summary><p>Podle rozsahu. Mytí je rychlejší než leštění a ochrana laku. Přesný čas napíšeme spolu s cenou.</p></details>
+      <details><summary>Vyzvednete auto u mě?</summary><p>Ano. Auto si u vás vyzvedneme a po čištění ho přivezeme zpátky. Adresu napište do poptávky.</p></details>
+      <details><summary>Děláte i lodě?</summary><p>Ano. Lodě myjeme, leštíme a čistíme jejich interiér.</p></details>
+      <details><summary>Kde hala je?</summary><p>U Letiště Praha. Přesnou adresu pošleme spolu s potvrzením termínu.</p></details>
+    </div>
+  </section>
+
+  <section id="kontakt" aria-labelledby="kontakt-h" style="padding-top: 0">
+    <div class="wrap contact">
+      <div>
+        <h2 id="kontakt-h">Objednejte detailing ještě dnes</h2>
+        <p>Vyplňte poptávku, nebo zavolejte. Ozveme se s cenou a volným termínem.</p>
+        <div class="ways">
+          <div><small>Telefon</small><a href="tel:+420732444171">732 444 171</a></div>
+          <div><small>Instagram</small><a href="https://www.instagram.com/mr.sauber.cz/" rel="noopener">@mr.sauber.cz</a></div>
+        </div>
+      </div>
+      <div class="form-box">
+        <!-- Ukázka: bez data-endpoint se nic neodešle. Ostrý provoz: data-endpoint="https://api.web3forms.com/submit" + access_key. -->
+        <form class="lf" data-leadform data-endpoint="" data-done="#hotovo" aria-labelledby="kontakt-h">
+          <input type="hidden" name="subject" value="Nová poptávka z webu Mr. Sauber">
+          <input class="lf-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset class="lf-field" data-required data-summary="Služby">
+            <legend>Co potřebujete?</legend>
+            <div class="lf-chips">
+              <label class="lf-chip"><input type="checkbox" name="sluzby" value="Mytí"><span>Mytí</span></label>
+              <label class="lf-chip"><input type="checkbox" name="sluzby" value="Leštění a ochrana laku"><span>Lak</span></label>
+              <label class="lf-chip"><input type="checkbox" name="sluzby" value="Interiér"><span>Interiér</span></label>
+              <label class="lf-chip"><input type="checkbox" name="sluzby" value="Kůže"><span>Kůže</span></label>
+              <label class="lf-chip"><input type="checkbox" name="sluzby" value="Loď"><span>Loď</span></label>
+            </div>
+            <p class="lf-error">Vyberte aspoň jednu službu.</p>
+          </fieldset>
+          <div class="lf-field" data-summary="Auto">
+            <label class="lf-label" for="lf-model">Auto nebo loď</label>
+            <input id="lf-model" type="text" name="model" placeholder="např. Volvo XC90">
+          </div>
+          <div class="lf-row">
+            <div class="lf-field" data-required data-summary="Jméno">
+              <label class="lf-label" for="lf-jmeno">Jméno</label>
+              <input id="lf-jmeno" type="text" name="jmeno" autocomplete="name">
+              <p class="lf-error">Napište své jméno.</p>
+            </div>
+            <div class="lf-field" data-required data-summary="Telefon">
+              <label class="lf-label" for="lf-tel">Telefon</label>
+              <input id="lf-tel" type="tel" name="telefon" autocomplete="tel" inputmode="tel">
+              <p class="lf-error">Napište telefon, aspoň 9 číslic.</p>
+            </div>
+          </div>
+          <div class="lf-field" data-summary="Vyzvednutí">
+            <label class="lf-check"><input type="checkbox" name="vyzvednuti" value="Ano"> Vyzvedněte auto u mě</label>
+          </div>
+          <div class="lf-field">
+            <span class="lf-label">Fotky <span class="lf-hint">Nepovinné</span></span>
+            <label class="lf-drop"><input type="file" name="fotky" accept="image/*" multiple><strong>Přidat fotky</strong><span class="lf-hint">Podle fotek odhadneme cenu přesněji.</span></label>
+            <ul class="lf-thumbs" aria-label="Přidané fotky"></ul>
+          </div>
+          <p class="lf-status" role="alert"></p>
+          <button class="lf-submit" type="submit">Odeslat poptávku</button>
+        </form>
+        <div class="lf-done" id="hotovo" hidden>
+          <h3>Poptávka odeslaná</h3>
+          <p>Ozveme se s cenou a volným termínem.</p>
+          <dl></dl>
+          <p class="lf-demo" hidden>Tohle je ukázka webu. Poptávka se nikam neodeslala.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Mr. Sauber Premium Care, detailing u Letiště Praha</span>
+    <span><a href="tel:+420732444171">732 444 171</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/mr.sauber.cz/" rel="noopener">Instagram</a></span>
+  </div>
+</footer>
+
+<script src="leadform/leadform.js" defer></script>
+<script>
+  // Lupa na fotce před a po
+  document.querySelectorAll('.ba').forEach(fig => {
+    const img = fig.querySelector('img'), lens = fig.querySelector('.loupe'), Z = 2.4;
+    let pos = { x: .5, y: .5 };
+    const draw = () => {
+      const W = fig.clientWidth, H = fig.clientHeight, d = Math.round(Math.min(300, Math.max(150, W * .26)));
+      const iw = img.naturalWidth || 1, ih = img.naturalHeight || 1, s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
+      const ox = (W - dw) / 2, oy = (H - dh) * .58, x = pos.x * W, y = pos.y * H;
+      lens.style.setProperty('--d', d + 'px');
+      lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+      lens.style.backgroundSize = `${dw * Z}px ${dh * Z}px`;
+      lens.style.backgroundPosition = `${d / 2 - (x - ox) * Z}px ${d / 2 - (y - oy) * Z}px`;
+      lens.style.translate = `${x}px ${y}px`;
+    };
+    const at = e => { const r = fig.getBoundingClientRect(); pos = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; draw(); };
+    const on = v => fig.classList.toggle('is-on', v);
+    fig.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { at(e); on(true); } });
+    fig.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || fig.classList.contains('is-on')) at(e); });
+    fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') on(false); });
+    fig.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { at(e); on(true); } });
+    document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !fig.contains(e.target)) on(false); });
+    fig.addEventListener('keydown', e => {
+      const k = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key];
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(!fig.classList.contains('is-on')); draw(); }
+      else if (e.key === 'Escape') on(false);
+      else if (k && fig.classList.contains('is-on')) { e.preventDefault(); pos = { x: Math.min(1, Math.max(0, pos.x + k[0])), y: Math.min(1, Math.max(0, pos.y + k[1])) }; draw(); }
+    });
+    fig.addEventListener('blur', () => on(false));
+  });
+</script>
+</body>
+</html>
